@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\MaterielRepository;
+use App\enum\TypeMateriel;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -26,6 +27,9 @@ class Materiel
      */
     #[ORM\OneToMany(targetEntity: Location::class, mappedBy: 'materiel', orphanRemoval: true)]
     private Collection $locations;
+
+    #[ORM\Column(enumType: TypeMateriel::class)]
+    private ?TypeMateriel $type = null;
 
     public function __construct()
     {
@@ -87,6 +91,18 @@ class Materiel
                 $location->setMateriel(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getType(): ?TypeMateriel
+    {
+        return $this->type;
+    }
+
+    public function setType(TypeMateriel $type): static
+    {
+        $this->type = $type;
 
         return $this;
     }
